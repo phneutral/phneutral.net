@@ -1,10 +1,12 @@
-import path from 'path';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import commonjs from '@rollup/plugin-commonjs';
 import copy from 'rollup-plugin-copy';
 import css from 'rollup-plugin-css-only'
 import resolve from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 const enableBuild = process.env.mode === 'build'
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default {
   input: 'sources/static/shoelace/index.js',

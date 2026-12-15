@@ -1,0 +1,85 @@
+{
+  "name": "Christopher Reinbothe",
+  "jobTitle": "UX- und Kommunikationsdesigner",
+  "image": "./sources/static/images/vita/ego_2024_nlf.jpeg",
+  "roles": [
+    { "label": "Forscher im Labor 7" },
+    { "label": "Solarpunk Evangelist", "href": "/solarpunk", "badge": "NEU!" },
+    { "label": "Geschichtenschreiber für die Bernsteinbibliothek", "href": "/texts" },
+    {
+      "label": "UX-Designer und Gesellschafter bei Mausbrand Informationssysteme GmbH",
+      "ariaLabel": "UX-Designer und Gesellschafter bei Mausbrand Informationssysteme GmbH",
+      "href": "https://www.mausbrand.de",
+      "external": true,
+      "schema": "worksFor",
+      "orgName": "Mausbrand Informationssysteme GmbH"
+    },
+    {
+      "label": "Hafenincubator im Projektspeicher",
+      "href": "https://www.projektspeicher.org",
+      "external": true,
+      "schema": "memberOf",
+      "orgName": "Projektspeicher"
+    },
+    {
+      "label": "Gründungsmitglied des Fachkreises Digitale Souveränität im BVMW",
+      "href": "https://www.bvmw.de/de/ruhrgebiet-ost-und-mitte/fachkreis-digitale-souveraenitaet",
+      "external": true,
+      "schema": "memberOf",
+      "orgName": "Fachkreis Digitale Souveränität im BVMW"
+    },
+    {
+      "label": "Gründungsmitglied des Open Source Boards Dortmund",
+      "href": "https://oknrw.de/open-source-board-in-dortmund-gegruendet/",
+      "external": true,
+      "schema": "memberOf",
+      "orgName": "Open Source Board Dortmund"
+    },
+    {
+      "label": "Freies Radikal in Utopiastadt",
+      "href": "https://www.utopiastadt.eu/foerderverein/",
+      "external": true,
+      "schema": "memberOf",
+      "orgName": "Förderverein Utopiastadt"
+    },
+    {
+      "label": "Mitgründer des OKNRW Instituts",
+      "href": "https://oknrw.de",
+      "external": true,
+      "schema": "memberOf",
+      "orgName": "OKNRW Institut"
+    },
+    { "label": "Betreiber der Schweberingbahn", "href": "https://www.schweberingbahn.de", "external": true },
+    { "label": "Freund der Wasserstoffluftfahrt", "href": "https://www.diebombe.org", "external": true },
+    { "label": "Handmodell" }
+  ],
+  "channels": {
+    "active": [
+      { "label": "Mastodon", "badge": "Primär", "href": "https://ruhr.social/@phneutral", "external": true, "sameAs": true },
+      { "label": "Lemmy", "href": "https://feddit.org/u/phneutral", "external": true, "sameAs": true },
+      { "label": "Signal", "href": "https://signal.me/#eu/jkUC7qvuKsgPUQzjDb-fIL0FYuRSYw--XCSReayrz5aYCquPMohBUbSIHFo6v-za", "external": true, "sameAs": true },
+      { "label": "Matrix", "badge": "NEU!", "href": "https://matrix.to/#/@phneutral:matrix.org", "external": true, "sameAs": true },
+      { "label": "Codeberg", "badge": "NEU!", "href": "https://codeberg.org/phneutral", "external": true, "sameAs": true },
+      { "label": "Github", "href": "https://github.com/phneutral", "external": true, "sameAs": true },
+      { "label": "NPM", "href": "https://www.npmjs.com/~phsieben", "external": true, "sameAs": true },
+      { "label": "Bitbucket", "href": "https://bitbucket.org/phneutral/", "external": true, "sameAs": true },
+      { "label": "Youtube", "href": "https://www.youtube.com/user/siebentedimension", "external": true, "sameAs": true },
+      { "label": "RSS", "badge": "NEU!", "href": "/feed.xml" },
+      { "label": "JSON Feed", "badge": "NEU!", "href": "/feed.json" }
+    ],
+    "inactive": [
+      { "label": "Reddit", "href": "https://www.reddit.com/user/phneutral", "external": true, "sameAs": true },
+      { "label": "Soundcloud", "href": "https://soundcloud.com/phneutral", "external": true, "sameAs": true },
+      { "label": "Vimeo", "href": "https://vimeo.com/phneutral", "external": true, "sameAs": true },
+      { "label": "Facebook", "href": "https://www.facebook.com/phsieben", "external": true, "sameAs": true },
+      { "label": "Xing", "href": "https://www.xing.com/profile/Christopher_Reinbothe", "external": true, "sameAs": true },
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/christopher-reinbothe-993552113/", "external": true, "sameAs": true },
+      { "label": "Twitter" },
+      { "label": "StudiVZ" }
+    ]
+  },
+  "addresses": [
+    { "careOf": "Projektspeicher", "streetAddress": "Speicherstraße 33", "postalCode": "44147", "addressLocality": "Dortmund", "addressCountry": "DE" },
+    { "careOf": "Utopiastadt", "streetAddress": "Mirkerstraße 48", "postalCode": "42105", "addressLocality": "Wuppertal", "addressCountry": "DE" }
+  ]
+}

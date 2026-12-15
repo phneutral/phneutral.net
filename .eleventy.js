@@ -1,12 +1,13 @@
-const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
+const { default: Image, eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 const path = require("path");
 const pluginRss = require("@11ty/eleventy-plugin-rss");
+const { DateTime } = require("luxon");
 const schema = require("@quasibit/eleventy-plugin-schema");
 const footnote_plugin = require('markdown-it-footnote');
 
 module.exports = function (eleventyConfig) {
   // RSS related
-  eleventyConfig.addPlugin(pluginRss);
+  eleventyConfig.addPlugin(pluginRss.rssPlugin);
   eleventyConfig.addLiquidFilter("dateToRfc3339", pluginRss.dateToRfc3339);
 	eleventyConfig.addLiquidFilter("dateToRfc822", pluginRss.dateToRfc822);
 
@@ -29,8 +30,54 @@ module.exports = function (eleventyConfig) {
     return collection.some(item => item.url === url);
   });
 
-  // Handle images
+  // File names for generated images: "<slug>-<width>w.<format>"
   const slugify = eleventyConfig.getFilter("slugify");
+  const imageFilename = (id, src, width, format) => {
+    const { name } = path.parse(src);
+    return `${slugify(name)}-${width}w.${format}`;
+  };
+
+  // JSON-LD for the person on the start page (data: sources/_data/person.json).
+  // The profile image goes through eleventy-img, the same as all <img> tags.
+  eleventyConfig.addAsyncFilter("toPersonJsonLd", async function(person, siteUrl) {
+    const absolute = (href) => new URL(href, siteUrl).href;
+    const profileImage = await Image(person.image, {
+      widths: [800],
+      formats: ["webp"],
+      outputDir: path.join(eleventyConfig.directories.output, "/"),
+      urlPath: "/",
+      filenameFormat: imageFilename,
+    });
+    const organization = (role) => ({
+      "@type": "Organization",
+      name: role.orgName,
+      url: role.href,
+    });
+    const channels = [...person.channels.active, ...person.channels.inactive];
+
+    return JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": `${absolute("/")}#person`,
+      name: person.name,
+      url: absolute("/"),
+      image: absolute(profileImage.webp[0].url),
+      jobTitle: person.jobTitle,
+      worksFor: person.roles.filter(role => role.schema === "worksFor").map(organization),
+      memberOf: person.roles.filter(role => role.schema === "memberOf").map(organization),
+      sameAs: channels.filter(channel => channel.sameAs).map(channel => channel.href),
+      address: person.addresses.map(address => ({
+        "@type": "PostalAddress",
+        name: address.careOf,
+        streetAddress: address.streetAddress,
+        postalCode: address.postalCode,
+        addressLocality: address.addressLocality,
+        addressCountry: address.addressCountry,
+      })),
+    }, null, 2);
+  });
+
+  // Handle images
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
 		// output image formats
 		formats: ["webp"],
@@ -52,15 +99,12 @@ module.exports = function (eleventyConfig) {
 			pictureAttributes: {}
 		},
 
-    filenameFormat: (id, src, width, format) => {
-     const { name } = path.parse(src);
-     const cleanName = slugify(name);
-
-     return `${cleanName}-${width}w.${format}`;
-    },
+    filenameFormat: imageFilename,
 	});
 
   eleventyConfig.addPassthroughCopy("./sources/keybase.txt");
+  eleventyConfig.addPassthroughCopy("./sources/robots.txt");
+  eleventyConfig.addPassthroughCopy("./sources/.well-known");
   eleventyConfig.addPassthroughCopy("./sources/static/meta");
   eleventyConfig.addPassthroughCopy("./sources/static/images/phneutral_logo_pixel.png");
   eleventyConfig.addPassthroughCopy("./sources/static/webfonts");

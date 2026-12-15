@@ -10,7 +10,8 @@
 
 	<meta name="description" content="{{ description or metadata.description }}"/>
 	<meta name="keywords" content=""/>
-	<meta name="robots" content="index, follow, noarchive"/>
+	<meta name="robots" content="index, follow, noarchive, noai, noimageai"/>
+	<meta name="tdm-reservation" content="1"/>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 
 	<link rel="alternate" type="application/rss+xml"
@@ -32,20 +33,17 @@
 	<link rel="stylesheet" href="static/shoelace/shoelace.css">-->
 
 	{%- if eleventy.env.runMode === "serve" %}
-		<link rel="preload" href="/static/shoelace/index.js" as="script">
-		<script src="/static/shoelace/index.js"></script>
-
-		<link rel="preload" href="/static/css/style.css" as="style">
 		<link rel="stylesheet" href="/static/css/style.css">
+		<script src="/static/shoelace/index.js"></script>
 	{%- else  %}
-		<link rel="preload" href="/static/shoelace/index.min.js" as="script">
-		<script src="/static/shoelace/index.min.js"></script>
-
-		<link rel="preload" href="/static/css/style.min.css" as="style">
 		<link rel="stylesheet" href="/static/css/style.min.css">
+		<script src="/static/shoelace/index.min.js"></script>
 	{%- endif %}
 
 	{# jsonLdScript meta, type, tags #}
+	{%- ifAsync page.url == "/" %}
+		{% include "components/person-jsonld.njk" %}
+	{%- endif %}
 
 </head>
 <body class="{{ theme }}">
