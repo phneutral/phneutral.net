@@ -30,11 +30,12 @@ module.exports = function (eleventyConfig) {
     return collection.some(item => item.url === url);
   });
 
-  // File names for generated images: "<slug>-<width>w.<format>"
+  // File names for generated images: "<slug>-<hash>-<width>w.<format>"
+  // The hash changes when the source image changes, so eleventy-img makes a new file.
   const slugify = eleventyConfig.getFilter("slugify");
   const imageFilename = (id, src, width, format) => {
     const { name } = path.parse(src);
-    return `${slugify(name)}-${width}w.${format}`;
+    return `${slugify(name)}-${id}-${width}w.${format}`;
   };
 
   // JSON-LD for the person on the start page (data: sources/_data/person.json).
@@ -102,8 +103,8 @@ module.exports = function (eleventyConfig) {
     filenameFormat: imageFilename,
 	});
 
-  eleventyConfig.addPassthroughCopy("./sources/keybase.txt");
   eleventyConfig.addPassthroughCopy("./sources/robots.txt");
+  eleventyConfig.addPassthroughCopy("./sources/.htaccess");
   eleventyConfig.addPassthroughCopy("./sources/.well-known");
   eleventyConfig.addPassthroughCopy("./sources/static/meta");
   eleventyConfig.addPassthroughCopy("./sources/static/images/phneutral_logo_pixel.png");

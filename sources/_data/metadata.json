@@ -9,11 +9,11 @@
     "subtitle": "Texte, Zeug und Ideen von Christopher Reinbothe.",
     "filename": "feed.xml",
     "path": "/feed.xml",
-    "id": "https://www.phneutral.net/"
+    "id": "https://phneutral.net/"
   },
   "jsonfeed": {
     "path": "/feed.json",
-    "url": "https://www.phneutral.net/feed.json"
+    "url": "https://phneutral.net/feed.json"
   },
   "author": {
     "name": "Christopher Reinbothe",

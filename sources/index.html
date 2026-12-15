@@ -19,7 +19,7 @@ templateEngineOverride: njk, md
 			doch nur den Waghalsigsten gelang es sich Zugang zu verschaffen.
 			Sie alle kehrten nie wieder zurück.
 		</p>
-		<p>Begleiten Sie mich auf meiner Suche nach der siebenten Dimension, die genau hier beginnt &mdash; auf <a href="http://www.phneutral.net" title="phneutral.net: Internetfundbüro, Labor und Bibliothek">phneutral.net</a>!</p>
+		<p>Begleiten Sie mich auf meiner Suche nach der siebenten Dimension, die genau hier beginnt &mdash; auf <a href="https://phneutral.net" title="phneutral.net: Internetfundbüro, Labor und Bibliothek">phneutral.net</a>!</p>
 	</div>
 </section>
 
@@ -91,7 +91,11 @@ templateEngineOverride: njk, md
 			<a href="{{ role.href }}"
 			   target="_blank"
 			   aria-label="{{ role.ariaLabel or role.label }} (öffnet in neuem Fenster)">
+				{%- if role.badge -%}
+				<span><em class="badge">{{ role.badge }}</em>{{ role.label }}</span>
+				{%- else %}
 				{{ role.label }}
+				{%- endif %}
 			</a>
 			{%- elif role.badge -%}
 			<a href="{{ role.href }}"><span><em class="badge">{{ role.badge }}</em>{{ role.label }}</span></a>
